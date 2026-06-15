@@ -1,0 +1,133 @@
+<!DOCTYPE html> 
+<html> 
+    <head> 
+        <title>sarah</title> 
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> 
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+        </script> 
+        </head> 
+        <body> 
+<div class="card text-bg-dark">
+  <img src="https://static.vecteezy.com/system/resources/previews/036/007/739/non_2x/graduate-young-girl-and-boy-student-avatar-graduation-cap-and-gown-illustration-vector.jpg" class="card-img" alt="...">
+  <div class="card-img-overlay d-flex justify-content-center align-items-center flex-column text-dark">
+    <h5 class="card-title">Student Record</h5>
+    <p class="card-text"> Easy to navigate!</p>
+  </div>
+</div>
+
+<div class="container my-5">
+<div class="row">
+<!-- Here add student stars -->
+<div class="col-md-6">
+<div class="p-4 card shadow"> 
+<h3> Add the Students </h3>
+<form id="studentForm">
+<div class="mb-3">
+<label> Student Name </label> 
+<input type="text" id="name" class="form-control" required> 
+</div>
+<div class="mb-3">
+<label> Student Age </label> 
+<input type="number" id="age" class="form-control" required> 
+</div>
+<div class="mb-3">
+<label> Student type </label> 
+<select id="type" class="form-select"> 
+    <option value="onLevel"> On Level </option>
+    <option value="honors"> Honors </option>
+</select>
+</div>
+<button type="submit" class="btn btn-primary"> Add Student </button>
+</form>
+</div>
+
+</div>
+<!-- The roster starts -->
+ <div class="col-md-6">
+<div class="p-4 card shadow"> 
+<h3> The Student Roster </h3>
+<table class="table table-bordered">
+<thead> 
+    <tr> 
+        <th>Name </th>
+     <th>Age </th>
+      <th>Type </th>
+       <th>Action </th>
+    </tr>
+</thead>
+<tbody id="roster"> </tbody>
+</table>
+</div>
+ </div>
+
+</div>
+</div>
+<!-- Javascript -->
+        <script>
+let honorsStudents = [];
+let onLevelStudents = [];
+
+
+function displayStudents(){
+    let table = document.getElementById("roster");
+    table.innerHTML = "";
+
+
+    // Onlevel Students
+    for(let i = 0; i < onLevelStudents.length; i++){
+table.innerHTML += `
+<tr>
+<td> ${onLevelStudents[i].name} </td>
+<td> ${onLevelStudents[i].age} </td>
+<td> onLevel </td>
+<td> <button onclick="deleteStudent('onLevel',${i})" class="btn btn-danger btn-sm"> Delete </button> </td>
+</tr>
+` ;
+    }
+    // Honors Students
+        for(let i = 0; i < honorsStudents.length; i++){
+table.innerHTML += `
+<tr>
+<td> ${honorsStudents[i].name} </td>
+<td> ${honorsStudents[i].age} </td>
+<td> honors </td>
+<td> <button onclick="deleteStudent('honors',${i})" class="btn btn-danger btn-sm"> Delete </button> </td>
+</tr>
+` ;
+    }
+}
+<!-- submit form -->
+document.getElementById("studentForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let type = document.getElementById("type").value;
+
+    let student = {
+        name:name,
+        age:age,
+    };
+
+    if(type==="onLevel"){
+onLevelStudents.push(student);
+    }else{
+        honorsStudents.push(student);
+    }
+
+    this.reset();
+    displayStudents()
+})
+
+<!-- Delete function -->
+function deleteStudent(type,index){
+    if(type==="onLevel"){
+onLevelStudents.splice(index,1);
+    }else{
+honorsStudents.splice(index,1)
+    }
+    displayStudents()
+}
+    </script>    
+        </body> 
+        </html>
